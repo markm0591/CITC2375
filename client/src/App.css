@@ -86,6 +86,7 @@ h1 {
 
 h2 {
   font-size: 1.4rem;
+  color: var(--color-accent);
   margin-top: var(--space-xl);
   margin-bottom: var(--space-sm);
   padding-bottom: 0.25rem;
@@ -201,6 +202,7 @@ footer p {
 .form-row label {
   margin-bottom: 0.35rem;
   font-weight: bold;
+  color: var(--color-accent);
 }
 
 .add-form input,
@@ -260,7 +262,7 @@ caption {
 
 th,
 td {
-  border: 1px solid var(--color-text);
+  border: 1px solid var(--color-accent);
   padding: 0.6rem 0.9rem;
   text-align: left;
 }
@@ -268,6 +270,7 @@ td {
 thead th,
 tbody th {
   background-color: var(--color-surface);
+  color: var(--color-accent);
 }
 
 

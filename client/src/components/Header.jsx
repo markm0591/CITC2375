@@ -1,14 +1,16 @@
+import { Link } from "react-router";
+
 export default function Header() {
   return (
     <header>
       <div className="content-width header-inner">
         <p className="site-name">
-          <a href="/">NFL QB Tracker</a>
+          <Link to="/">NFL QB Tracker</Link>
         </p>
-        <nav>
-          <a href="/">Home</a>
-          <a href="/about.html">About</a>
-          <a href="/add.html">Add</a>
+        <nav aria-label="Main navigation">
+          <Link to="/">Home</Link>
+          <Link to="/about">About</Link>
+          <Link to="/add">Add</Link>
         </nav>
       </div>
     </header>

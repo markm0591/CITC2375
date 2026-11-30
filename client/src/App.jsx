@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Routes, Route } from "react-router";
 import Header from "./components/Header.jsx";
-import ItemList from "./components/ItemList.jsx";
-import { items } from "./data.js";
+import Home from "./views/Home.jsx";
+import About from "./views/About.jsx";
+import AddItem from "./views/AddItem.jsx";
+import { items as initialItems } from "./data.js";
 import "./App.css";
 
-const teams = [...new Set(items.map((item) => item.team))];
-
 export default function App() {
+  const [items, setItems] = useState(initialItems);
+
   const [selectedTeam, setSelectedTeam] = useState(() => {
     return localStorage.getItem("selectedTeam") || "all";
   });
@@ -16,6 +19,10 @@ export default function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
+  useEffect(() => {
+    localStorage.setItem("favoriteItemIds", JSON.stringify(favoriteIds));
+  }, [favoriteIds]);
+
   function handleTeamChange(event) {
     const team = event.target.value;
     setSelectedTeam(team);
@@ -23,13 +30,18 @@ export default function App() {
   }
 
   function handleToggleFavorite(itemId) {
-    const updated = favoriteIds.includes(itemId)
-      ? favoriteIds.filter((id) => id !== itemId)
-      : [...favoriteIds, itemId];
-
-    setFavoriteIds(updated);
-    localStorage.setItem("favoriteItemIds", JSON.stringify(updated));
+    setFavoriteIds((currentIds) =>
+      currentIds.includes(itemId)
+        ? currentIds.filter((id) => id !== itemId)
+        : [...currentIds, itemId]
+    );
   }
+
+  function handleAddItem(newItem) {
+    setItems((currentItems) => [...currentItems, newItem]);
+  }
+
+  const teams = [...new Set(items.map((item) => item.team))];
 
   const filteredItems =
     selectedTeam === "all"
@@ -41,53 +53,26 @@ export default function App() {
       <Header />
 
       <main className="content-width">
-        <h1>Top NFL 2026 Quarterbacks Tracker</h1>
-
-        <section>
-          <h2>Current Top Quarterbacks</h2>
-          <p>
-            A running list of the NFL's top-performing quarterbacks this
-            season, with career <strong>per-game</strong> averages tracked
-            here for quick reference and comparison.
-          </p>
-
-          <div className="form-row">
-            <label htmlFor="team-filter">Filter by Team</label>
-            <select
-              id="team-filter"
-              value={selectedTeam}
-              onChange={handleTeamChange}
-            >
-              <option value="all">All Teams</option>
-              {teams.map((team) => (
-                <option key={team} value={team}>
-                  {team}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <ItemList
-            items={filteredItems}
-            favoriteIds={favoriteIds}
-            onToggleFavorite={handleToggleFavorite}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                filteredItems={filteredItems}
+                teams={teams}
+                selectedTeam={selectedTeam}
+                onTeamChange={handleTeamChange}
+                favoriteIds={favoriteIds}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            }
           />
-        </section>
-
-        <section>
-          <img
-            className="featured-img"
-            src="/images/footballinfield.jpg"
-            alt="Football laying in field"
+          <Route path="/about" element={<About />} />
+          <Route
+            path="/add"
+            element={<AddItem onAddItem={handleAddItem} />}
           />
-          <p>
-            References:
-            <br />
-            <a href="https://www.pro-football-reference.com/" target="_blank" rel="noreferrer">
-              Pro Football Reference Website.
-            </a>
-          </p>
-        </section>
+        </Routes>
       </main>
 
       <footer>

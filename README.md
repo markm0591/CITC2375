@@ -47,3 +47,6 @@ Updated colors finally. Index hard code removed, pulls from data.js now., Filter
 
 ### Week 10
 Migrated the frontend to React with Vite. Old static site kept as client-static for reference, new client app built with Header/ItemList/ItemCard components.
+
+### Week 11
+Added React Router. Add Item form is functioning and adds a new card to the list without a refresh. Favorites now save through a useEffect instead of doing it inline in the click handler. Updated color scheme to something more final.
