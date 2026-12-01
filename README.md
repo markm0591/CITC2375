@@ -50,3 +50,6 @@ Migrated the frontend to React with Vite. Old static site kept as client-static 
 
 ### Week 11
 Added React Router. Add Item form is functioning and adds a new card to the list without a refresh. Favorites now save through a useEffect instead of doing it inline in the click handler. Updated color scheme to something more final.
+
+### Week 12
+Data moved into client/public/data.json. Added TypeScript just for the data loading layer. App now fetches data.json on load instead of importing.

@@ -7,6 +7,8 @@ export default function Home({
   onTeamChange,
   favoriteIds,
   onToggleFavorite,
+  loading,
+  error,
 }) {
   return (
     <>
@@ -36,11 +38,16 @@ export default function Home({
           </select>
         </div>
 
-        <ItemList
-          items={filteredItems}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={onToggleFavorite}
-        />
+        {loading && <p>Loading quarterbacks...</p>}
+        {error && <p>Something went wrong: {error}</p>}
+
+        {!loading && !error && (
+          <ItemList
+            items={filteredItems}
+            favoriteIds={favoriteIds}
+            onToggleFavorite={onToggleFavorite}
+          />
+        )}
       </section>
 
       <section>

@@ -4,11 +4,13 @@ import Header from "./components/Header.jsx";
 import Home from "./views/Home.jsx";
 import About from "./views/About.jsx";
 import AddItem from "./views/AddItem.jsx";
-import { items as initialItems } from "./data.js";
+import { loadItems } from "./api";
 import "./App.css";
 
 export default function App() {
-  const [items, setItems] = useState(initialItems);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const [selectedTeam, setSelectedTeam] = useState(() => {
     return localStorage.getItem("selectedTeam") || "all";
@@ -18,6 +20,31 @@ export default function App() {
     const saved = localStorage.getItem("favoriteItemIds");
     return saved ? JSON.parse(saved) : [];
   });
+
+  useEffect(() => {
+    let isActive = true;
+
+    loadItems()
+      .then((data) => {
+        if (isActive) {
+          setItems(data);
+        }
+      })
+      .catch((err) => {
+        if (isActive) {
+          setError(err.message);
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("favoriteItemIds", JSON.stringify(favoriteIds));
@@ -64,6 +91,8 @@ export default function App() {
                 onTeamChange={handleTeamChange}
                 favoriteIds={favoriteIds}
                 onToggleFavorite={handleToggleFavorite}
+                loading={loading}
+                error={error}
               />
             }
           />
