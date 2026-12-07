@@ -1,0 +1,42 @@
+###
+GET http://localhost:3000/api/health
+
+###
+GET http://localhost:3000/api/items
+
+###
+GET http://localhost:3000/api/items/1
+
+###
+GET http://localhost:3000/api/items/999
+
+###
+POST http://localhost:3000/api/items
+Content-Type: application/json
+
+{
+  "name": "Test QB",
+  "team": "Test Team",
+  "description": "Created through the REST API",
+  "passingYards": 1000,
+  "touchdowns": 5,
+  "interceptions": 2,
+  "passerRating": 90.0
+}
+
+###
+PUT http://localhost:3000/api/items/11
+Content-Type: application/json
+
+{
+  "name": "Test QB Updated",
+  "team": "Test Team",
+  "description": "Updated through the REST API",
+  "passingYards": 2000,
+  "touchdowns": 10,
+  "interceptions": 1,
+  "passerRating": 110.0
+}
+
+###
+DELETE http://localhost:3000/api/items/11
