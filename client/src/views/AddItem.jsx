@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { createItem } from "../api";
 
 const teamOptions = [
   "Arizona Cardinals",
@@ -46,12 +47,13 @@ export default function AddItem({ onAddItem }) {
   const [touchdowns, setTouchdowns] = useState("");
   const [interceptions, setInterceptions] = useState("");
   const [passerRating, setPasserRating] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const newItem = {
-      id: Date.now(),
       name,
       team,
       description,
@@ -61,8 +63,18 @@ export default function AddItem({ onAddItem }) {
       passerRating: Number(passerRating) || 0,
     };
 
-    onAddItem(newItem);
-    navigate("/");
+    setSubmitError(null);
+    setSubmitting(true);
+
+    try {
+      const createdItem = await createItem(newItem);
+      onAddItem(createdItem);
+      navigate("/");
+    } catch (error) {
+      setSubmitError(error.message);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -165,7 +177,11 @@ export default function AddItem({ onAddItem }) {
           />
         </div>
 
-        <button type="submit">Add Quarterback</button>
+        {submitError && <p>Something went wrong: {submitError}</p>}
+
+        <button type="submit" disabled={submitting}>
+          {submitting ? "Adding..." : "Add Quarterback"}
+        </button>
       </form>
     </>
   );
