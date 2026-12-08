@@ -64,7 +64,7 @@ Frontend uses `VITE_API_URL` (set in Render) to find the API in production; fall
 
 API data is stored in memory. Items added/edited/deleted reset when the server restarts.
 
-## Planned Data Model
+## Planned Data Model 
 
 QB descriptors.
 - name
@@ -113,4 +113,4 @@ Added React Router. Add Item form is functioning and adds a new card to the list
 Data moved into client/public/data.json. Added TypeScript just for the data loading layer. App now fetches data.json on load instead of importing.
 
 ### Final
-Added an Express API, deployed on Render. Frontend now fetches from it instead of data.json.
+Added an Express API, deployed on Render. Frontend fetches from it instead of data.json.
