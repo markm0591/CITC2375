@@ -1,10 +1,68 @@
 Top NFL Quarterbacks Tracker
 
-- Github Repository: https://github.com/markm0591/CITC2375/tree/main/client
+- Github Repository: https://github.com/markm0591/CITC2375
 
 - Live Site: https://citc2375-semester-project-q5o5.onrender.com/
 
 - Project Topic: Top NFL Quarterbacks Rankings
+
+## Project Description
+
+QB tracking page to track statistics of different QBs.
+
+## Features
+
+- Favorites button
+- Add QB form
+- Filter by team
+- Routing (Home, About, Add)
+- Async data loading from the API
+
+## Technology
+
+React, TypeScript, Vite, Node.js, Express, CORS, GitHub, Render
+
+## Local Setup
+
+**API:**
+```
+cd server
+npm install
+npm start
+```
+Runs on `http://localhost:3000`.
+
+**Frontend (separate terminal):**
+```
+cd client
+npm install
+npm run dev
+```
+Runs on `http://localhost:5173`, pointed at the local API by default.
+
+## API Endpoints
+
+| Method | Endpoint       | Purpose                     |
+|--------|----------------|------------------------------|
+| GET    | /api/health    | Health check                 |
+| GET    | /api/items     | Get all items                |
+| GET    | /api/items/:id | Get one item, 404 if missing |
+| POST   | /api/items     | Create an item, returns 201  |
+| PUT    | /api/items/:id | Update an item, 404 if missing |
+| DELETE | /api/items/:id | Delete an item, 404 if missing |
+
+Sample requests: `server/api-tests.http`
+
+## Deployment
+
+- React Frontend: https://citc2375-semester-project-q5o5.onrender.com/
+- Express API: https://citc2375-mark-api.onrender.com/
+
+Frontend uses `VITE_API_URL` (set in Render) to find the API in production; falls back to `http://localhost:3000` locally.
+
+## Known Limitation
+
+API data is stored in memory. Items added/edited/deleted reset when the server restarts.
 
 ## Planned Data Model
 
@@ -53,3 +111,6 @@ Added React Router. Add Item form is functioning and adds a new card to the list
 
 ### Week 12
 Data moved into client/public/data.json. Added TypeScript just for the data loading layer. App now fetches data.json on load instead of importing.
+
+### Final
+Added an Express API, deployed on Render. Frontend now fetches from it instead of data.json.
